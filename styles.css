@@ -1,29 +1,31 @@
 :root {
-  --bg: #f5f7fb;
-  --card-bg: #ffffff;
+  --bg: linear-gradient(135deg, #6366f1 0%, #a855f7 35%, #ec4899 70%, #f59e0b 100%);
+  --card-bg: rgba(255, 255, 255, 0.92);
   --text: #111827;
   --muted: #4b5563;
-  --border: #e5e7eb;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --border: rgba(255, 255, 255, 0.6);
+  --accent: linear-gradient(135deg, #6366f1, #ec4899);
+  --accent-hover: linear-gradient(135deg, #4f46e5, #db2777);
+  --heading-gradient: linear-gradient(135deg, #4f46e5, #a855f7, #ec4899);
   --secondary-bg: #f3f4f6;
   --secondary-hover: #e5e7eb;
   --code-bg: #eef2ff;
-  --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  --shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f172a;
-  --card-bg: #1e293b;
+  --bg: linear-gradient(135deg, #0f172a 0%, #312e81 35%, #701a75 70%, #9a3412 100%);
+  --card-bg: rgba(15, 23, 42, 0.85);
   --text: #f8fafc;
   --muted: #cbd5e1;
-  --border: #334155;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
+  --border: rgba(255, 255, 255, 0.14);
+  --accent: linear-gradient(135deg, #6366f1, #ec4899);
+  --accent-hover: linear-gradient(135deg, #818cf8, #f472b6);
+  --heading-gradient: linear-gradient(135deg, #818cf8, #e879f9, #fb923c);
   --secondary-bg: #334155;
   --secondary-hover: #475569;
-  --code-bg: #0f172a;
-  --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  --code-bg: #1e293b;
+  --shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -38,9 +40,9 @@ body {
   place-items: center;
   padding: 1.5rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg);
+  background: var(--bg);
   color: var(--text);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .container {
@@ -50,6 +52,7 @@ body {
 
 .card {
   background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 1.25rem;
   padding: 2.75rem 2.25rem;
@@ -75,6 +78,10 @@ h1 {
   letter-spacing: -0.03em;
   line-height: 1.15;
   margin-bottom: 0.9rem;
+  background: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .subtitle {
@@ -116,12 +123,12 @@ code {
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background: var(--accent);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  background: var(--accent-hover);
 }
 
 .btn-secondary {
